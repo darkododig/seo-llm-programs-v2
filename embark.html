@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EMBARK SEO Program | Wisevu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #3b7dd8;
+      --accent-dark: #1e50a2;
+      --accent-light: #e8f1fc;
+      --accent-mid: #5f96e0;
+      --navy: #0f1e2d;
+      --navy-mid: #1a2e42;
+      --gray-bg: #f1f5f9;
+      --gray-line: #dde5ef;
+      --text: #1a2535;
+      --text-soft: #4a5f78;
+      --text-muted: #7a94b0;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--gray-bg);
+      color: var(--text);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Top nav bar ── */
+    .topbar {
+      background: var(--navy);
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+    }
+
+    .topbar-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+
+    .topbar-logo img { height: 28px; display: block; }
+
+    .program-nav {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .program-nav a {
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 7px 16px;
+      border-radius: 6px;
+      color: rgba(255,255,255,0.45);
+      transition: all 0.18s;
+      border: 1px solid transparent;
+    }
+
+    .program-nav a:hover {
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .program-nav a.active {
+      color: #fff;
+      background: var(--accent);
+      border-color: var(--accent-dark);
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background:
+        linear-gradient(160deg, #0a1628 0%, #0d2347 45%, #1a3d6e 100%);
+      color: #fff;
+      padding: 80px 32px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(59,125,216,0.15);
+      border: 1px solid rgba(59,125,216,0.4);
+      color: #93c5fd;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 6px;
+      height: 6px;
+      background: #3b82f6;
+      border-radius: 50%;
+    }
+
+    .tier-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 8vw, 88px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 0.92;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+
+    .hero h1 .program-name {
+      background: linear-gradient(135deg, #60a5fa, #93c5fd);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-tagline {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.35);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    .hero-desc {
+      max-width: 580px;
+      margin: 0 auto 44px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: rgba(255,255,255,0.68);
+      font-weight: 400;
+    }
+
+    .hero-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .price-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px 40px;
+      backdrop-filter: blur(12px);
+      text-align: center;
+    }
+
+    .price-card .amount {
+      font-size: 48px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .price-card .currency {
+      font-size: 22px;
+      font-weight: 600;
+      vertical-align: top;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .price-card .period {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      margin-top: 4px;
+      letter-spacing: 0.06em;
+    }
+
+    .price-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .price-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .price-meta-item svg {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      color: var(--accent-mid);
+    }
+
+    /* ── Tier strip ── */
+    .tier-strip {
+      background: var(--navy-mid);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .tier-strip-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px;
+      display: flex;
+      align-items: stretch;
+    }
+
+    .tier-item {
+      flex: 1;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-right: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .tier-item:last-child { border-right: none; }
+
+    .tier-item.current {
+      background: rgba(59,125,216,0.12);
+    }
+
+    .tier-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tier-item.current .tier-dot {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tier-item:not(.current) .tier-dot {
+      background: rgba(255,255,255,0.06);
+      color: rgba(255,255,255,0.3);
+    }
+
+    .tier-info .tier-name {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .tier-item.current .tier-name { color: #93c5fd; }
+    .tier-item:not(.current) .tier-name { color: rgba(255,255,255,0.3); }
+
+    .tier-info .tier-price {
+      font-size: 12px;
+    }
+
+    .tier-item.current .tier-price { color: rgba(255,255,255,0.55); }
+    .tier-item:not(.current) .tier-price { color: rgba(255,255,255,0.2); }
+
+    /* ── Main ── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 56px 32px 96px;
+    }
+
+    /* ── Section header ── */
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--gray-line);
+    }
+
+    .section-eyebrow {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    /* ── Deliverables table ── */
+    .deliverables-wrap {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--gray-line);
+      overflow: hidden;
+      margin-bottom: 48px;
+    }
+
+    .deliverables-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      padding: 13px 24px;
+      background: var(--navy);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .deliverables-header span { color: rgba(255,255,255,0.4); }
+
+    .deliverable-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: start;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--gray-line);
+      gap: 20px;
+      transition: background 0.15s;
+    }
+
+    .deliverable-row:last-child { border-bottom: none; }
+    .deliverable-row:hover { background: #f8fbff; }
+
+    .dr-left {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .dr-icon {
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background: var(--accent-light);
+      border-radius: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+    }
+
+    .dr-icon svg {
+      width: 18px;
+      height: 18px;
+      color: var(--accent);
+    }
+
+    .dr-text .dr-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      line-height: 1.3;
+    }
+
+    .dr-text .dr-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      font-style: italic;
+    }
+
+    .dr-qty {
+      flex-shrink: 0;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 8px;
+      white-space: nowrap;
+      margin-top: 1px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Quarterly timeline ── */
+    .timeline-wrap {
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid var(--gray-line);
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+
+    .timeline-header {
+      background: var(--navy);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .timeline-header svg {
+      width: 15px; height: 15px;
+      color: var(--accent-mid);
+    }
+
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .timeline-cell {
+      padding: 22px 18px;
+      border-right: 1px solid var(--gray-line);
+      text-align: center;
+    }
+
+    .timeline-cell:last-child { border-right: none; }
+
+    .tl-q {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .tl-months {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .tl-focus {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .tl-dot-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .tl-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gray-line);
+    }
+
+    .tl-dot.filled { background: var(--accent); }
+
+    /* ── Info blocks ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .info-card {
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--gray-line);
+      overflow: hidden;
+    }
+
+    .info-card-header {
+      padding: 13px 20px;
+      background: var(--gray-bg);
+      border-bottom: 1px solid var(--gray-line);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-card-header svg {
+      width: 14px; height: 14px;
+      color: var(--accent);
+    }
+
+    .info-card-body {
+      padding: 18px 20px;
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text-soft);
+    }
+
+    .info-card-body strong { color: var(--text); }
+
+    /* ── Full-width note ── */
+    .note-block {
+      background: var(--white);
+      border-radius: 14px;
+      border: 1px solid var(--gray-line);
+      overflow: hidden;
+    }
+
+    .note-block-header {
+      padding: 13px 24px;
+      background: var(--accent);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .note-block-header svg { width: 15px; height: 15px; color: #fff; }
+
+    .note-block-body {
+      padding: 24px;
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--text-soft);
+    }
+
+    .note-block-body p + p { margin-top: 14px; }
+    .note-block-body strong { color: var(--text); }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      padding: 32px 32px;
+      text-align: center;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .footer-logo img { height: 24px; opacity: 0.6; }
+
+    .footer-text {
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-text a {
+      color: var(--accent-mid);
+      text-decoration: none;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .hero { padding: 60px 20px 52px; }
+      .topbar-inner { padding: 0 20px; }
+      main { padding: 40px 20px 72px; }
+      .tier-strip-inner { padding: 0; overflow-x: auto; }
+      .tier-item { padding: 12px 14px; min-width: 120px; }
+      .info-grid { grid-template-columns: 1fr; }
+      .timeline-grid { grid-template-columns: 1fr 1fr; }
+      .timeline-cell:nth-child(2) { border-right: none; }
+      .timeline-cell:nth-child(3) { border-top: 1px solid var(--gray-line); border-right: 1px solid var(--gray-line); }
+      .timeline-cell:nth-child(4) { border-top: 1px solid var(--gray-line); border-right: none; }
+      .program-nav { display: none; }
+      .deliverable-row { grid-template-columns: 1fr; }
+      .dr-qty { width: fit-content; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top navigation -->
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="topbar-logo" href="https://www.wisevu.com">
+        <img src="https://www.wisevu.com/wp-content/uploads/2020/10/wisevu-web-design-and-seo-light.svg" alt="Wisevu" />
+      </a>
+      <div class="program-nav">
+        <a href="embark.html" class="active">Embark</a>
+        <a href="ascend.html">Ascend</a>
+        <a href="thrive.html">Thrive</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">SEO / AI Search Program Overview</div>
+    <p class="tier-label">Tier 1 of 3</p>
+    <h1><span class="program-name">Embark</span></h1>
+    <p class="hero-tagline">SEO &amp; AI Search Program by Wisevu&trade;</p>
+    <p class="hero-desc">
+      Through our Wisevu&trade; Exclusive SEO &amp; AI Search Programming, we establish your practice as a dominant leader in your target markets — implementing a highly strategic surgical SEO methodology optimized for both traditional search engines and AI discovery.
+    </p>
+    <div class="hero-price-row">
+      <div class="price-card">
+        <div class="amount"><span class="currency">$</span>3,500</div>
+        <div class="period">USD &nbsp;/&nbsp; month</div>
+      </div>
+      <div class="price-meta">
+        <div class="price-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          12-month program term
+        </div>
+        <div class="price-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Quarterly performance reviews
+        </div>
+        <div class="price-meta-item">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+          Monthly deliverables + reporting
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tier comparison strip -->
+  <div class="tier-strip">
+    <div class="tier-strip-inner">
+      <div class="tier-item current">
+        <div class="tier-dot">1</div>
+        <div class="tier-info">
+          <div class="tier-name">Embark</div>
+          <div class="tier-price">$3,500 / mo</div>
+        </div>
+      </div>
+      <div class="tier-item">
+        <div class="tier-dot">2</div>
+        <div class="tier-info">
+          <div class="tier-name">Ascend</div>
+          <div class="tier-price">$5,500 / mo</div>
+        </div>
+      </div>
+      <div class="tier-item">
+        <div class="tier-dot">3</div>
+        <div class="tier-info">
+          <div class="tier-name">Thrive</div>
+          <div class="tier-price">$7,000 / mo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- Deliverables -->
+    <div class="section-header" style="margin-top:0;">
+      <span class="section-eyebrow">What's Included</span>
+      <h2 class="section-title">Monthly Deliverables</h2>
+    </div>
+
+    <div class="deliverables-wrap">
+      <div class="deliverables-header">
+        <span>Deliverable</span>
+        <span>Monthly Qty</span>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23-.693L5 14.5m14.8.8l1.402 1.402c1 1 .03 2.7-1.4 2.7H4.2c-1.43 0-2.4-1.7-1.4-2.7L4.2 15.3" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Wisevu&trade; Exclusive SEO &amp; AI/LLM Programming</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 core product/service</div>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">New Authority Content</div>
+            <div class="dr-note">May be substituted with existing content optimization where strategically appropriate. Each Wisevu-published guest post or editorial counts toward the Client's monthly New Content deliverables.</div>
+          </div>
+        </div>
+        <div class="dr-qty">x3 pages</div>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Existing Content Optimization</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 page</div>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">CRO Optimization</div>
+            <div class="dr-note">May be substituted with existing content optimization where strategically appropriate.</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 page</div>
+      </div>
+
+      <!-- Row 5 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Keyword Optimization &amp; A/B Testing</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 page</div>
+      </div>
+
+      <!-- Row 6 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Meta Tag &amp; Structured Schema Optimization</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 page</div>
+      </div>
+
+      <!-- Row 7 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Internal Architecture Optimization</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 page</div>
+      </div>
+
+      <!-- Row 8 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3.375 3.375 0 012.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-3 3m0 3h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008zm-3 6h.008v.008h-.008v-.008zm0-6h.008v.008h-.008v-.008z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Core Web Vitals / Technical SEO Optimization</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1 page</div>
+      </div>
+
+      <!-- Row 9 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Digital PR Outreach — Tier 1 Backlinks</div>
+            <div class="dr-note">The number of backlinks is an estimate and may vary based on organic outreach results, third-party publisher decisions and publication fees outside Wisevu's control.</div>
+          </div>
+        </div>
+        <div class="dr-qty">x2–3</div>
+      </div>
+
+      <!-- Row 10 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Supporting Tier 2 Backlinks</div>
+            <div class="dr-note">Built to support and strengthen the authority of the Tier 1 backlinks.</div>
+          </div>
+        </div>
+        <div class="dr-qty">x10</div>
+      </div>
+
+      <!-- Row 11 -->
+      <div class="deliverable-row">
+        <div class="dr-left">
+          <div class="dr-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+          </div>
+          <div class="dr-text">
+            <div class="dr-title">Authority Protection &amp; SEO Integrity Maintenance</div>
+          </div>
+        </div>
+        <div class="dr-qty">x1</div>
+      </div>
+
+    </div>
+
+    <!-- Quarterly Timeline -->
+    <div class="section-header">
+      <span class="section-eyebrow">Program Cadence</span>
+      <h2 class="section-title">Quarterly Review Structure</h2>
+    </div>
+
+    <div class="timeline-wrap" style="margin-bottom:48px;">
+      <div class="timeline-header">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+        </svg>
+        12-Month Program — Quarterly Checkpoints
+      </div>
+      <div class="timeline-grid">
+        <div class="timeline-cell">
+          <div class="tl-q">Q1</div>
+          <div class="tl-months">Months 1–3</div>
+          <div class="tl-focus">Foundation &amp; technical audit, baseline authority build</div>
+          <div class="tl-dot-row"><div class="tl-dot filled"></div><div class="tl-dot"></div><div class="tl-dot"></div><div class="tl-dot"></div></div>
+        </div>
+        <div class="timeline-cell">
+          <div class="tl-q">Q2</div>
+          <div class="tl-months">Months 4–6</div>
+          <div class="tl-focus">Content expansion, backlink momentum &amp; keyword gains</div>
+          <div class="tl-dot-row"><div class="tl-dot filled"></div><div class="tl-dot filled"></div><div class="tl-dot"></div><div class="tl-dot"></div></div>
+        </div>
+        <div class="timeline-cell">
+          <div class="tl-q">Q3</div>
+          <div class="tl-months">Months 7–9</div>
+          <div class="tl-focus">Authority deepening, CRO &amp; AI search integration</div>
+          <div class="tl-dot-row"><div class="tl-dot filled"></div><div class="tl-dot filled"></div><div class="tl-dot filled"></div><div class="tl-dot"></div></div>
+        </div>
+        <div class="timeline-cell">
+          <div class="tl-q">Q4</div>
+          <div class="tl-months">Months 10–12</div>
+          <div class="tl-focus">Market dominance, review &amp; next-phase planning</div>
+          <div class="tl-dot-row"><div class="tl-dot filled"></div><div class="tl-dot filled"></div><div class="tl-dot filled"></div><div class="tl-dot filled"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Program Notes -->
+    <div class="section-header">
+      <span class="section-eyebrow">Program Terms</span>
+      <h2 class="section-title">Important Notes</h2>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-card-header">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Strategic Adaptability
+        </div>
+        <div class="info-card-body">
+          As search landscapes and LLM/AI technologies evolve, our deliverables are subject to strategic adjustments. This ensures your business remains aligned with the latest industry standards and the dynamic nature of search algorithms.
+        </div>
+      </div>
+      <div class="info-card">
+        <div class="info-card-header">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Delivery &amp; Reporting
+        </div>
+        <div class="info-card-body">
+          Deliverables are due monthly and/or quarterly. Deliverables that may be outstanding due to delays outside of Wisevu's control will be delivered over the following quarter.
+        </div>
+      </div>
+    </div>
+
+    <div class="note-block">
+      <div class="note-block-header">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+        </svg>
+        Proprietary Systems
+      </div>
+      <div class="note-block-body">
+        <p>Clients receive reporting on link building and content initiatives. Our additional SEO/LLM systems and optimization methodologies are proprietary and designed to maximize results — these internal frameworks remain confidential as part of the unique process that drives consistent rankings and growth.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="https://www.wisevu.com/wp-content/uploads/2020/10/wisevu-web-design-and-seo-light.svg" alt="Wisevu" />
+      </div>
+      <div class="footer-text">
+        &copy; 2026 Wisevu &nbsp;&middot;&nbsp; <a href="https://www.wisevu.com">wisevu.com</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
